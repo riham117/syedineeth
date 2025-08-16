@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SYED INEETH| EEE Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-Sl1Q0Ptw1mKf6H9w5oHqfE1i0Zr4Zr+S3yqkZzYz7j2R1V9lqU3h+fXb8gS1b1n6mYH+0p8kMSn5y9Qq7YHfKw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --card: #111319;
+      --muted: #9aa1af;
+      --text: #e6e6e6;
+      --primary-1: #4400FF;
+      --primary-2: #666666;
+      --ring: rgba(68, 0, 255, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", sans-serif;
+      background: linear-gradient(180deg, #0b0c10 0%, #0f1117 100%);
+      color: var(--text);
+    }
+    /* Navbar */
+    .nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px); background: rgba(11,12,16, 0.6); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.3px; }
+    .brand .logo { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, var(--primary-1), var(--primary-2)); display: grid; place-items: center; color: white; font-weight: 900; }
+    .nav a { color: var(--text); text-decoration: none; opacity: 0.9; font-weight: 500; }
+    .nav a:hover { opacity: 1; }
+    .links { display: flex; gap: 18px; align-items: center; }
+    .btn { padding: 10px 14px; border-radius: 14px; background: #161922; border: 1px solid rgba(255,255,255,0.08); color: var(--text); display: inline-flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; font-weight: 600; transition: transform 0.15s ease, box-shadow 0.2s ease; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,0.35); }
+    /* Layout */
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center; padding: 40px 0 20px; }
+    .headline { font-size: 40px; line-height: 1.1; margin: 0 0 12px; }
+    .gradient-text { background: linear-gradient(90deg, var(--primary-1), var(--primary-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sub { color: var(--muted); margin: 0 0 22px; font-size: 16px; }
+    .hero-card { background: var(--card); border: 1px solid rgba(255,255,255,0.06); border-radius: 22px; padding: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+    .meta { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+    .pill { background:#0f1220; border:1px solid rgba(255,255,255,0.06); padding:10px 12px; border-radius: 14px; font-size: 14px;}
+    /* Section */
+    section { padding: 30px 0; }
+    .section-title { font-size: 26px; margin: 0 0 16px; }
+    .card { background: var(--card); border: 1px solid rgba(255,255,255,0.06); border-radius: 18px; padding: 18px; }
+    /* Grid cards */
+    .grid { display: grid; gap: 16px; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    /* Skills */
+    .skill { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border-radius:14px; background:#0e1220; border:1px solid rgba(255,255,255,0.06); }
+    .bar { height: 8px; width: 55%; border-radius: 10px; background: #1a2133; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); }
+    .bar > span { display:block; height:100%; background: linear-gradient(90deg, var(--primary-1), var(--primary-2)); }
+    /* Timeline */
+    .timeline { position: relative; padding-left: 18px; }
+    .timeline::before { content:""; position:absolute; left:6px; top:4px; bottom:4px; width:2px; background: linear-gradient(180deg, rgba(68,0,255,0.5), rgba(102,102,102,0.5)); }
+    .edu-item { position: relative; padding: 10px 12px 10px 20px; margin-bottom: 12px; border-radius: 14px; background:#0e1220; border:1px solid rgba(255,255,255,0.06); }
+    .edu-item::before { content:""; position:absolute; left:-1px; top:14px; width:10px; height:10px; border-radius:50%; background: var(--primary-1); box-shadow:0 0 0 3px rgba(68,0,255,0.25); }
+    /* Contact */
+    .contact-card form { display:grid; gap:12px; }
+    input, textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); background:#0f1220; color:var(--text); outline: none; box-shadow: 0 0 0 0px var(--ring); transition: box-shadow 0.15s ease, border-color 0.15s ease; }
+    input:focus, textarea:focus { border-color: var(--primary-1); box-shadow: 0 0 0 4px var(--ring); }
+    textarea { resize: vertical; min-height: 120px; }
+    footer { text-align:center; color:var(--muted); padding: 26px 0 40px; }
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .headline { font-size: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand"><div class="logo">SI</div> <span>Syed Ineeth</span></div>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact" class="btn"><i class="fa-solid fa-envelope"></i> Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- HERO / ABOUT -->
+    <section id="about" class="hero">
+      <div>
+        <h1 class="headline"> Hi, I'm <span class="gradient-text">Syed Ineeth</span><br/>
+          <span class="gradient-text">EEE Department</span>
+        </h1>
+        <p class="sub">I am a highly motivated and skilled individual with a strong foundation in IT and a proven ability to adapt to new technologies and challenges. I have experience in IT support, database administration, and project management, and I am passionate about leveraging my skills to contribute to a dynamic and innovative organization. I thrive in collaborative environments and am committed to continuous learning and growth.</p>
+        <div class="links">
+          <a class="btn" href="#skills"><i class="fa-solid fa-code"></i> View Skills</a>
+          <a class="btn" href="#contact"><i class="fa-solid fa-paper-plane"></i> Contact Me</a>
+        </div>
+        <div class="meta">
+          <div class="pill"><i class="fa-regular fa-circle-check"></i> Open to Internships</div>
+          <div class="pill"><i class="fa-regular fa-clock"></i> Based in India (IST)</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3 style="margin:0 0 10px">Quick Info</h3>
+        <div class="grid grid-2">
+          <div class="card">
+            <div style="font-weight:700; margin-bottom:6px">Core Stack</div>
+            <div style="color:var(--muted)">Python • VLSI • Verilog • VDHL</div>
+          </div>
+          <div class="card">
+            <div style="font-weight:700; margin-bottom:6px">Focus</div>
+            <div style="color:var(--muted)">Python, portfolio sites</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <div class="grid">
+        <div class="skill"><span>Python</span><div class="bar"><span style="width:92%"></span></div></div>
+        <div class="skill"><span>VLSI</span><div class="bar"><span style="width:88%"></span></div></div>
+        <div class="skill"><span>Verilog</span><div class="bar"><span style="width:80%"></span></div></div>
+        <div class="skill"><span>VDHL</span><div class="bar"><span style="width:78%"></span></div></div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+      <div class="timeline">
+        <div class="edu-item">
+          <div style="font-weight:700">Annamalai University Faculty of Engineering and Technology, Cuddalore</div>
+          <div style="color:var(--muted)">Bachelor of Engineering (EEE)</div>
+          <div style="color:var(--muted); font-size:14px">Cuddalore • <em>Year</em>: 20XX – 20XX</div>
+        </div>
+        <div class="edu-item">
+          <div style="font-weight:700">Best Matric Higher Secondary School, Sirkali</div>
+          <div style="color:var(--muted)">HSC (Higher Secondary)</div>
+          <div style="color:var(--muted); font-size:14px">Sirkali • <em>Year</em>: 20XX</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+      <div class="timeline">
+        <div class="edu-item">
+          <div style="font-weight:700">Executive, TOC Engineering</div>
+          <div style="color:var(--muted)">Indus Tower Pvt Ltd, India</div>
+          <div style="color:var(--muted); font-size:14px"><em>Year</em>: 20XX – 20XX</div>
+        </div>
+        <div class="edu-item">
+          <div style="font-weight:700">Compliance</div>
+          <div style="color:var(--muted)">Smile Group, India</div>
+          <div style="color:var(--muted); font-size:14px"><em>Year</em>: 20XX – 20XX</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="section-title">Contact Me</h2>
+      <div class="card contact-card">
+        <form id="contactForm">
+          <div class="grid grid-2">
+            <div>
+              <label for="name" style="display:block; margin:0 0 6px; color:var(--muted)">Your Name</label>
+              <input id="name" name="name" type="text" placeholder="Enter your name" required />
+            </div>
+            <div>
+              <label for="email" style="display:block; margin:0 0 6px; color:var(--muted)">Your Email</label>
+              <input id="email" name="email" type="email" placeholder="name@example.com" required />
+            </div>
+          </div>
+          <div>
+            <label for="message" style="display:block; margin:0 0 6px; color:var(--muted)">Message</label>
+            <textarea id="message" name="message" placeholder="Say hello!" required></textarea>
+          </div>
+          <button class="btn" type="submit"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+          <a class="btn" href="mailto:youremail@example.com"><i class="fa-regular fa-envelope"></i> Email Directly</a>
+        </form>
+        <p style="color:var(--muted); margin-top:12px; font-size:14px">Tip: Replace <code>youremail@example.com</code> with your real email.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© <span id="year"></span> <span class="gradient-text" style="font-weight:700">Syed Ineeth</span>. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Update year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Handle contact form
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById('name').value.trim());
+      const email = encodeURIComponent(document.getElementById('email').value.trim());
+      const message = encodeURIComponent(document.getElementById('message').value.trim());
+      const subject = encodeURIComponent('Portfolio Contact from ' + (name || 'Visitor'));
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+      window.location.href = `mailto:youremail@example.com?subject=${subject}&body=${body}`;
+    });
+
+    // Scroll spy
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav a[href^="#"]');
+    const map = {};
+    sections.forEach(s => map['#' + s.id] = s.offsetTop - 120);
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      let current = '#about';
+      for (const id in map) {
+        if (y >= map[id]) current = id;
+      }
+      navLinks.forEach(a => a.style.opacity = (a.getAttribute('href') === current) ? '1' : '0.9');
+    });
+  </script>
+</body>
+</html>
